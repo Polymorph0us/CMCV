@@ -1,0 +1,7 @@
+stage,uncached_ms,cached_ms
+stage1_decompose_ms,0.994,0.842
+stage2_verify_ms,251.361,57.953
+stage3_aggregate_ms,0.278,0.253
+stage4_mitigate_ms,0.210,0.157
+stage4_reverify_ms,145.919,22.945
+total_verification_ms,398.762,82.151
