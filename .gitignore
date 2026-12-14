@@ -1,0 +1,42 @@
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+
+# Testing & linting caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local SQLite caches & temporary runtime outputs
+*.db
+*.sqlite
+*.sqlite3
+.cmcv_cache/
+
+# Bulk raw benchmark datasets (keep tracked results/ and assets/)
+data/raw/
+data/downloads/
+*.tar.gz
+*.zip
+*.parquet
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

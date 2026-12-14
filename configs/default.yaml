@@ -1,0 +1,93 @@
+# Default CMCV Configuration (matching paper Sections 3-5)
+
+retrieval:
+  top_k: 5
+  dedup_phash_hamming_threshold: 6
+  dedup_cosine_threshold: 0.96
+
+decomposer:
+  backend: "rule" # "rule" | "openai" | "huggingface"
+  fuzzy_align_threshold: 0.85
+  model_name: "gpt-4o-mini"
+  temperature: 0.0
+
+verifiers:
+  backend: "cpu" # "cpu" | "gpu"
+  object:
+    box_threshold: 0.30
+    default_neg_reliability: 0.85
+    quality_degrade_factor: 0.0
+    min_resolution_px: 128
+    blur_laplacian_threshold: 25.0
+  count:
+    nms_iou_threshold: 0.50
+    max_calibrated_count: 15
+    crowding_iou_threshold: 0.60
+    crowding_pair_fraction: 0.35
+    default_neg_reliability: 0.82
+  spatial:
+    gamma_g: 0.50
+    mu: 0.08
+    use_geometry_layer: true
+  attribute:
+    kappa: 12.0
+    gamma_g: 0.45
+    non_exclusive_attributes:
+      - "modern"
+      - "nice"
+      - "good"
+      - "interesting"
+      - "important"
+      - "popular"
+      - "famous"
+      - "beautiful"
+  ocr:
+    anchor_match_threshold: 0.65
+    exact_eps_abs: 0.005
+    exact_eps_rel: 0.005
+    approx_eps_abs: 0.5
+    approx_eps_rel: 0.10
+    allow_negative_without_anchor: false
+
+calibration:
+  method: "temperature" # "temperature" | "isotonic"
+  target_epsilon: 0.05
+  wilson_z: 1.96
+
+aggregator:
+  use_typed_routing: true
+  use_three_way_verdict: true
+  use_scope_dependent_theta: true
+  use_page_binding: true
+  # Base per-type positive thresholds for |J_i| = 1 (adjusted by Eq. 7 when |J_i| > 1)
+  theta_plus_base:
+    obj: 0.65
+    attr: 0.62
+    cnt: 0.55
+    spa: 0.60
+    ocr: 0.70
+  # Per-type negative (refutation) thresholds theta^-_tau
+  theta_minus:
+    obj: 0.65
+    attr: 0.65
+    cnt: 0.65
+    spa: 0.60
+    ocr: 0.70
+  # Per-type base false-positive rates alpha_tau used in Eq. 7 scope adjustment
+  alpha_base:
+    obj: 0.06
+    attr: 0.07
+    cnt: 0.08
+    spa: 0.06
+    ocr: 0.05
+
+mitigator:
+  unverifiable_policy: "hedge" # "hedge" | "remove"
+  use_verified_only_history: true
+  run_reverification: true
+  hedge_prefix: "[unverified: "
+  hedge_suffix: "]"
+
+cache:
+  enabled: true
+  db_path: ".cmcv_cache/cmcv_page_cache.sqlite"

@@ -1,0 +1,44 @@
+# Table 6 Ablation Configurations for CMCV
+# Each key overrides configs/default.yaml flags cleanly.
+
+ablations:
+  full_cmcv:
+    description: "Full 4-stage CMCV pipeline"
+    overrides: {}
+
+  no_typed_routing:
+    description: "Disable typed routing; route all claims through generic attribute/similarity verifier"
+    overrides:
+      aggregator:
+        use_typed_routing: false
+
+  no_geometry_layer:
+    description: "Disable explicit spatial geometry & count DP/IoA checks; fall back to global VLM/CLIP score"
+    overrides:
+      verifiers:
+        spatial:
+          use_geometry_layer: false
+
+  binary_verdict:
+    description: "Collapse 3-way verdict into binary Supported/Contradicted (no Unverifiable abstention)"
+    overrides:
+      aggregator:
+        use_three_way_verdict: false
+
+  fixed_theta_plus:
+    description: "Use fixed single-page threshold theta+(1) regardless of |J_i| (disable Eq. 7)"
+    overrides:
+      aggregator:
+        use_scope_dependent_theta: false
+
+  no_page_binding:
+    description: "Allow cross-page evidence mixing for attr/cnt/spa/ocr instead of page-consistent binding"
+    overrides:
+      aggregator:
+        use_page_binding: false
+
+  full_history:
+    description: "Retain unverified/unmitigated assistant turns in H_t (disable Eq. 9 verified-only history)"
+    overrides:
+      mitigator:
+        use_verified_only_history: false
